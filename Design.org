@@ -5,10 +5,11 @@ This page contains notes and ideas related to the design of Custom Ore Generatio
 ** Design
 Currently, we can restrict distributions to specific biomes with the =<Biome>= tag. Specifying long lists of biomes becomes tedious, and we often need to rely on inheritance and in the worst case copy-and-paste. These lists grow very long when attempting to support mods that add biomes, such as Biomes o' Plenty. Currently, =<Biome>= matches multiple biomes through regular expression matching on the name. We propose to add two new element types: =<BiomeType>= (like =<Biome>= except it matches biome dictionary terms) and =<BiomeSet>=, a means of sharing a set of =<Biome>= elements across distributions. =<BiomeSet>= children would be =<Biome>=, =<BiomeType>= or other =<BiomeSet>= elements. Sets can be weighted, and the weight has a multiplicative effect on the weights of the set members. To apply a biome set to a distribution, add a =<BiomeSet>= element that inherits from an externally defined set, via the =inherits= attribute.
 
-Additional types of selectors might include:
-
+The =<Biome>= descriptor also has support for restricting by climate:
   - =minTemperature= / =maxTemperature= attributes bounding the temperature,
-  - =minRainfall= / =maxRainfall= attributes bounding the rainfall,
+  - =minRainfall= / =maxRainfall= attributes bounding the rainfall.
+
+We might add this in the future:
   - =minHeight= / =maxHeight= attributes bounding the height range (completely within).
   
 
@@ -29,23 +30,22 @@ Assume we want to select only continental, non-mountainous biomes. We could list
 #+END_EXAMPLE
 Note that =river= is not a biome dictionary term, it is simply the name of the river biome. The =water= type would include ocean. It is unfortunate that there is no type distinguishing oceans from rivers. Also, the frozen ocean is included by the =frozen= type, but if we leave it off, we lose Ice Plains and Ice Mountains (why do these not use the =plains= and =mountains= terms?). 
 
-Instead, we could use the height restrictions to exclude oceans and extreme hills. Not sure about this yet.
-#+BEGIN_EXAMPLE
-<Biome minHeight="-0.5" maxHeight="1.3"/>
-#+END_EXAMPLE
-But that is too promiscuous and would include things like mushroom island and nether biomes.
-
 So we need to exclude those.
 #+BEGIN_EXAMPLE
-<BiomeSet name="OtherDimensions">
-  <Biome name="nether"/>
-  <Biome name="end"/>
+<BiomeSet name='ocean'>
+  <BiomeType name='water'/>
+  <Biome name='river' weight='-1'/>
 </BiomeSet>
 <BiomeSet name="continental">
-  <Biome minHeight="-0.5" maxHeight="1.3"/>
-  <BiomeSet inherits="OtherDimensions" weight="-1"/>
-  <BiomeType name="mushroom" weight="-1"/>
+  <Biome name='.*'/>
+  <BiomeSet inherits='ocean' weight='-1'/>
+  <BiomeType name='mountain' weight='-1'/>
 </BiomeSet>
+#+END_EXAMPLE
+
+To select a tropical (jungle?) biome, without relying on the sometimes ambiguous dictionary terms, we could select by the climate:
+#+BEGIN_EXAMPLE
+<Biome name='.*' minTemperature='1.2' minRainfail='0.9'/>
 #+END_EXAMPLE
 
 * Dimension tag
