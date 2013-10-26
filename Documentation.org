@@ -1,5 +1,40 @@
 Here, we document the features added to the original mod. For the rest of the documentation, please see the original [[http://customoregen.shoutwiki.com/wiki/Main_Page][wiki]].
 
+* Changes to configuration management
+The original mod never overwrote an existing config file. This requires user intervention for pushing updates to the standard configuration. Most mods merge new configuration options into old configs. This creates a mess and would be too complicated for our rich XML-based config files. Thus, we will now *overwrite default configs*, while still allowing for user customization. If the player has never modified the COG config, reading further is optional.
+
+** Directory structure
+
+All config files will now live under =CustomOreGen=. Here is the precise layout:
+#+BEGIN_EXAMPLE
+CustomOreGen/
+CustomOreGen/CustomOreGen_Config.xml
+CustomOreGen/modules
+CustomOreGen/modules/default
+CustomOreGen/modules/default/MinecraftOres.xml
+CustomOreGen/modules/default/Forestry.xml
+CustomOreGen/modules/default/...
+CustomOreGen/modules/custom
+CustomOreGen/modules/custom/[MyOres.xml]
+#+END_EXAMPLE
+The =CustomOreGen_Config.xml= file will be *replaced* every time the mod loads, *unless* the top-level =<Config>= element has the attribute =custom= set to =true=. This is documented within the file itself. Much like before, there is a separate directory for standard and custom modules. However, the standard directory, =modules/default= is now repopulated every time the mod loads. The =modules/custom= directory is never touched; users may place any extra configurations there without worries.  To override a default config, it is necessary to change the import directives in =CustomOreGen_Config.xml=, which of course should be marked as *custom*.
+ 
+** Upgrade instructions
+If the player has never modified the COG config, no action is required.
+
+*** If the player has added an extra config...
+The files in =CustomOreGen Extra Modules= should be moved to =CustomOreGen/modules/custom=.
+
+*** If the player has modified =CustomOreGen_Config.xml=...
+The player should merge any modifications into =CustomOreGen/CustomOreGen_Config.xml= and ensure that the top-level element looks like 
+#+BEGIN_EXAMPLE
+<Config custom='true'>
+#+END_EXAMPLE
+so that the configuration is not later overwritten. Note that changing the base config in this way essentially opts out of config updates. New standard configurations will not be loaded.
+
+*** If the player has modified a standard config...
+These files should be copied to =CustomOreGen/modules/custom= and the import directives in =CustomOreGen/CustomOreGen_Config.xml= should be modified accordingly, i.e., drop the import of the default configs.
+
 * Surface-relative Height
 
 The original wiki documents that one can specify the height of a standard distribution using:
