@@ -31,27 +31,21 @@ The player should copy it to =CustomOreGen/CustomOreGen_Config.xml= and merge up
 *** If the player has modified a standard config...
 These files should be copied to =CustomOreGen/modules/custom= and the import directives in =CustomOreGen/CustomOreGen_Config.xml= should be modified accordingly, i.e., drop the import of the default module configs.
 
+* Height Clamping
+
+All distributions have gained absolute =minHeight= and =maxHeight= attributes, just as =<Substitute>= has had for a while. These attributes allow for asymmetric (truncated) height distributions.
+
+* Fractional Height
+
+If the "Height" setting for a cloud, vein or standard distribution has an =avg= between 0 and 1, we assume that it expresses a fraction of the dimension ground height. This avoids the need to always multiply the fraction by =dimension.groundLevel= in config expressions.
+
 * Surface-relative Height
 
-The original wiki documents that one can specify the height of a standard distribution using:
-#+BEGIN_EXAMPLE
-<Setting name='Height' avg='20' range='5'/>
-#+END_EXAMPLE
-The Cloud distribution has the setting =CloudHeight=, and Veins have =MotherlodeHeight=. 
-
-All of these settings now support a new attribute =surfaceRelative=:
-#+BEGIN_EXAMPLE
-<Setting name='Height' avg='-30' range='2' surfaceRelative='true'/>
-#+END_EXAMPLE
-This positions the distribution 30 +/- 2 feet under the surface at that specific X/Z coordinate. Software design note: does not seem right to extend =<Setting>= in this way; really we need separate elements for each probability distribution, like =<Height>= (we might get there eventually).
-
-The =<Substitute>= distribution has gained similar support through its =minSurfRelHeight= and =maxSurfRelHeight= attributes:
+The =<Substitute>= distribution has gained surface-relative height support through its =minSurfRelHeight= and =maxSurfRelHeight= attributes:
 #+BEGIN_EXAMPLE
 <Substitute name='Dummy' minSurfRelHeight='-2' maxSurfRelHeight='0'/>
 #+END_EXAMPLE
-The above would replace the top three blocks in all matching chunks.
-
-To complement this, and for other reasons, all distributions have gained absolute =minHeight= and =maxHeight= attributes, just as =<Substitute>= has had for a while. This provides a clamp that might avoid following the terrain to the top of a mountain, or to the bottom of a basin. Even when not using surface relativity, these attributes allow for asymmetric (truncated) height distributions.
+The above would replace the top three blocks in all matching chunks. Note that the definition of surface is the highest non-transparent block. Trees are considered beneath the surface. Thus, this feature may not prove to be very useful. We will work to improve it over time.
 
 * Biome Selection
 
