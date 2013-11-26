@@ -9,7 +9,7 @@ We need a mapping between COG and Mystcraft semantics. Certain (marked) distribu
  - Option (including frequency and size)
 Modifying a distribution would be equivalent to extending it in a config file: everything is inherited and then overridden by symbols.
 
-A distribution is represented by a symbol if it has a child =<MystcraftSymbol>=, which as before has an attribute for =instability= (a dynamic expression dependent on the symbol count). The old =name= and =displayName= attributes should probably be taken from the distribution (which does yet support =displayName=). All distribution symbols will start with the words /Transform/ and /Ore/, with the third word depending on the type of distribution (=Substitute=: /Change/, =Cluster=: /Tradition/, =Veins=: /Flow/, =Cloud=: /Entropy/). The fourth and final word should be specified as the =word= attibute.
+A distribution is represented by a symbol if it has a child =<MystcraftSymbol>=, which as before has an attribute for =instability= (a dynamic expression dependent on the symbol count). The old =name= and =displayName= attributes should probably be taken from the distribution (which does yet support =displayName=). All distribution symbols will start with the words /Transform/ and /Ore/, with the third word depending on the type of distribution (=Substitute=: /Change/, =Cluster=: /Tradition/, =Veins=: /Flow/, =Cloud=: /Entropy/). The fourth and final word should be specified as the =word= attibute (by default, the ore block name).
 
 Marked COG options would be represented as a symbol, with the effect depending on the type:
  - Boolean: Modifier toggles the default. 
