@@ -9,7 +9,14 @@ We need a mapping between COG and Mystcraft semantics. Certain (marked) distribu
  - Option (including frequency and size)
 Modifying a distribution would be equivalent to extending it in a config file: everything is inherited and then overridden by symbols.
 
-A distribution (preset) is represented by a symbol if it has a child =<MystcraftSymbol>=. The old =name= and =displayName= attributes should probably be taken from the distribution (which does yet support =displayName=). All distribution symbols will start with the words /Control/ and /Ore/, with the third word depending on the type of distribution (=Substitute=: /Change/, =Cluster=: /Tradition/, =Veins=: /Flow/, =Cloud=: /Entropy/). The fourth and final word should be specified as the =suffix= attibute (by default, the distribution name).
+A distribution (preset) is represented by a symbol if it has a child =<MystcraftSymbol>=. The old =name= and =displayName= attributes should probably be taken from the distribution (which does yet support =displayName=). The new =<MystcraftSymbol>= element will have these attributes/children:
+ - =rarity=: a value in [0,1], indicating how common a symbol is in treasure and trading,
+ - =<TradeItems>=: indicates items villager will trade for a symbol via =firstItem= and possibly 
+                   =secondItem=; if =firstItem= is not specified, it is assumed that the symbol is not 
+                   tradeable; if the element is omitted, the symbol is tradeable, but Mystcraft chooses 
+                   the items.
+
+All distribution symbols will start with the words /Control/ and /Ore/, with the third word depending on the type of distribution (=Substitute=: /Change/, =Cluster=: /Tradition/, =Veins=: /Flow/, =Cloud=: /Entropy/). The fourth and final word should be specified as the =suffix= attibute (by default, the distribution name).
 
 Marked COG options would be represented as a symbol, with the effect depending on the type:
  - Boolean: Modifier toggles the default. 
