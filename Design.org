@@ -15,7 +15,12 @@ Marked COG options would be represented as a symbol, with the effect depending o
  - Boolean: Modifier toggles the default. 
  - Discrete: One modifier per value.
  - Continuous: Default value multiplied/divided by repeating the modifier.
-If an option symbol is given as a modifier of a distribution symbol, the option is only changed in the scope of that distribution. An option can also act as a noun on its own, in which case it is set globally. The options will begin with the words: /Control/, /Ore/, /Question/. The last word is given by the =word= attribute of the =<MystcraftSymbol>= element and would default to the option name. The frequency option would have the word /Possibility/, while the size would have /Growth/. To invert the effect of adding option modifiers (i.e., to divide instead of multiply), there should be an inversion symbol, with the word /Contradict/.
+If an option symbol is given as a modifier of a distribution symbol, the option is only changed in the scope of that distribution. An option can also act as a noun on its own, in which case it is set globally. The options will begin with the words: /Control/, /Ore/, /Question/. The last word is given by the =word= attribute of the =<MystcraftSymbol>= element and would default to the option name. The frequency option would have the word /Possibility/, while the size would have /Growth/. 
+
+Blocking defaults: There will be a blocking symbol (/Control/, /Ore/, /Inhibit/, /Contradict/) that will have two functions:
+ - Blocking preceding distributions for a particular ore (as a modifier),
+ - Inverting the effect of an option (as a modifier), i.e., divide instead of multiply.
+This helps limit the instability in the world.
 
 We should integrate with Mystcraft ore block instability mechanic, so that increased ore density results in decreased stability.
 
