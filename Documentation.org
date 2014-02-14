@@ -45,7 +45,7 @@ The =<Substitute>= distribution has gained surface-relative height support throu
 #+BEGIN_EXAMPLE
 <Substitute name='Dummy' minSurfRelHeight='-2' maxSurfRelHeight='0'/>
 #+END_EXAMPLE
-The above would replace the top three blocks in all matching chunks. Note that the definition of surface is the highest non-transparent block. Trees are considered beneath the surface. Thus, this feature may not prove to be very useful. We will work to improve it over time.
+The above would replace the top three blocks in all matching chunks. Note that the definition of surface is the highest block of material grass, ground, clay, sand (includes gravel), rock or ice. 
 
 * Biome Selection
 
