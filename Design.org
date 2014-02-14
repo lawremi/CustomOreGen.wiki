@@ -1,6 +1,30 @@
 This page contains notes and ideas related to the design of Custom Ore Generation.
 
+* Surface height
+Users want a way to generate based on the surface height. The primary complication is that we need to generate structures in the void, prior to chunk generation (otherwise, we need to back-fill chunks, eww). Thus, we need to guess the height. For vanilla generation, we can obtain the biome and then average its min/max height. ATG gives us access to the actual height value. 
+
+Two use cases for considering surface height:
+ - Scaling the height of generation
+ - Restricting/weighting generation
+
+We could think of the distribution height as a linear function of the surface height: /y = ms + b/. Both /m/ and /b/ could be random variables, i.e., =<Setting>=s. 
+
+We could introduce an attribute =heightOrigin= that would take the values "bedrock" (default), "sealevel" or "surface". The existing height setting would serve as the offset, /b/, and existing behavior would be preserved. The new setting "HeightScale" would represent /m/ and take the place of the current 0-1 fractional height hack.
+
+This would generate at 8-12 above the midway point to the surface.
+#+begin_example
+<HeightOrigin>surface</HeightOrigin>
+<Setting name="HeightScale" avg="0.5"/>
+<Setting name="MotherlodeHeight" avg="10" range="2"/>
+#+end_example
+
 * Mystcraft integration
+** Simple 
+There are two simple and important integration points:
+ - Disabling COG-based generation when DenseOres is active.
+ - Incorporating COG-based generation into the instability calculation.
+
+** Complex
 The original COG supported the original Mystcraft design, where symbols were added in some quantity to a book, and distributions were sensitive to the symbol count, through expressions. Now that Mystcraft books are written according to a grammar, with modifier symbols, etc, it has become more complicated. 
 
 We need a mapping between COG and Mystcraft semantics. Certain (marked) distributions (usually a preset) will be manifested as noun symbols, supporting these modifiers:
