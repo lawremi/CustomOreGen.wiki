@@ -7,7 +7,7 @@ Two use cases for considering surface height:
  - Scaling the height of generation
  - Restricting/weighting generation
 
-We could think of the distribution height as a linear function of the surface height: /y = ms + b/. Both /m/ and /b/ could be random variables, i.e., =<Setting>=s. 
+We could think of the distribution height as a linear function of the surface height: /y = ms + b/. Both /m/ and /b/ could be random variables, i.e., each would be a =<Setting>=. 
 
 We could introduce an attribute =heightOrigin= that would take the values "bedrock" (default), "sealevel" or "surface". The existing height setting would serve as the offset, /b/, and existing behavior would be preserved. The new setting "HeightScale" would represent /m/ and take the place of the current 0-1 fractional height hack.
 
