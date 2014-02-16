@@ -7,7 +7,7 @@ Two use cases for considering surface height:
  - Scaling the height of generation
  - Restricting/weighting generation
 
-** Linear scaling idea
+** Idea 1: Scaling basline to generation height
 We could think of the distribution height as a linear function of the surface height: /y = ms + b/. Both /m/ and /b/ could be random variables, i.e., each would be a =<Setting>=. 
 
 We could introduce an attribute =heightOrigin= that would take the values "bedrock" (default), "sealevel" or "surface". The existing height setting would serve as the offset, /b/, and existing behavior would be preserved. The new setting "HeightScale" would represent /m/ and take the place of the current 0-1 fractional height hack.
@@ -18,20 +18,64 @@ This would generate at 8-12 above the midway point to the surface.
 <Setting name="HeightScale" avg="0.5"/>
 <Setting name="MotherlodeHeight" avg="10" range="2"/>
 #+end_example
+For consistency, we could introduce 'HeightOffset' as an alias of 'MotherlodeHeight', 'CloudHeight', etc.
 
-** Simple scaling
+** Idea 2: Scaling height setting to generation height
 
 Another idea is to define a simple scale from the randomly chosen height setting to the actual generation height. For example, the current expressions of the form ":=32/64*dimension.groundLevel" would be specified by:
 #+begin_example
-<ScaleHeight from='64' to='sealevel'>
+<Setting name='MotherlodeHeight' avg="32"/>
+<ScaleHeight from='64' to='sealevel'/>
 #+end_example
-And that could be the default. For surface-relative height, use "surface" as the =to= attribute. The =from= attribute would default to "64". The following will scale the height and frequency from the "64" scale to the surface height:
+The =from= attribute would default to "64". The following will scale the height and frequency from the "64" scale to the surface height:
 #+begin_example
-<ScaleHeight to='surface' withFrequency='true'>
+<ScaleHeight to='surface' withFrequency='true'/>
+#+end_example
+To get the same flexibility as the first idea, we could have an "HeightOffset" setting that is added to the scaled height. This would generate 2-4 blocks under the surface:
+#+begin_example
+<Setting name='MotherlodeHeight' avg='1'/>
+<ScaleHeight from='1' to='surface'/>
+<Setting name='HeightOffset' avg='-3' range='1'/>
 #+end_example
 
+Some advantages of this idea over the first?
+* Idea #2 supports arbitrary height units, while idea #1 forces fractional units for the multiplier. Units based on the "64" scale are arguably more intuitive.
+* Idea #1 introduces a collison between the existing height settings and HeightOffset.
 
+For example, if we had this using the current schema:
+#+begin_example
+<Setting name='MotherlodeHeight' avg=':=32/64*dimension.groundLevel'/>
+#+end_example
 
+Idea #1 would drop the "MotherlodeHeight" setting and switch to fractions and would generally be less readable:
+#+begin_example
+<Setting name='HeightOffset' avg='0'/>
+<Setting name='HeightScale' avg='0.5'/>
+<HeightOrigin>sealevel</HeightOrigin>
+#+end_example
+
+Idea #2 implementation:
+#+begin_example
+<Setting name='MotherlodeHeight' avg='32'/>
+<ScaleHeight to='sealevel'/>
+#+end_example
+And the =ScaleHeight= element would be heritable.
+
+** Scaling settings directly
+
+A more condensed form of the previous idea would look like:
+#+begin_example
+<Setting name='MotherlodeHeight' avg='32' scaleTo='sealevel'/>
+#+end_example
+This is more compact, and also lets us scale any setting by the height, like frequency:
+#+begin_example
+<Setting name='MotherlodeFrequency' avg='0.01' scaleTo='sealevel'/>
+#+end_example
+The "CloudThickness" setting might also make sense. The 'HeightOffset' setting would be borrowed from the last idea, to support:
+#+begin_example
+<Setting name='MotherlodeHeight' avg='64' scaleTo='surface'/>
+<Setting name='HeightOffset' avg='-3' range='1'/>
+#+end_example
 
 * Mystcraft integration
 ** Simple 
