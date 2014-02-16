@@ -7,6 +7,7 @@ Two use cases for considering surface height:
  - Scaling the height of generation
  - Restricting/weighting generation
 
+** Linear scaling idea
 We could think of the distribution height as a linear function of the surface height: /y = ms + b/. Both /m/ and /b/ could be random variables, i.e., each would be a =<Setting>=. 
 
 We could introduce an attribute =heightOrigin= that would take the values "bedrock" (default), "sealevel" or "surface". The existing height setting would serve as the offset, /b/, and existing behavior would be preserved. The new setting "HeightScale" would represent /m/ and take the place of the current 0-1 fractional height hack.
@@ -17,6 +18,20 @@ This would generate at 8-12 above the midway point to the surface.
 <Setting name="HeightScale" avg="0.5"/>
 <Setting name="MotherlodeHeight" avg="10" range="2"/>
 #+end_example
+
+** Simple scaling
+
+Another idea is to define a simple scale from the randomly chosen height setting to the actual generation height. For example, the current expressions of the form ":=32/64*dimension.groundLevel" would be specified by:
+#+begin_example
+<ScaleHeight from='64' to='sealevel'>
+#+end_example
+And that could be the default. For surface-relative height, use "surface" as the =to= attribute. The =from= attribute would default to "64". The following will scale the height and frequency from the "64" scale to the surface height:
+#+begin_example
+<ScaleHeight to='surface' withFrequency='true'>
+#+end_example
+
+
+
 
 * Mystcraft integration
 ** Simple 
