@@ -7,6 +7,8 @@ Two use cases for considering surface height:
  - Scaling the height of generation
  - Restricting/weighting generation
 
+For now, we are focused only on the scaling. The restriction could be implemented as an extension of =Biome= element, perhaps through =minHeight= and =maxHeight= attributes.
+
 ** Idea 1: Scaling basline to generation height
 We could think of the distribution height as a linear function of the surface height: /y = ms + b/. Both /m/ and /b/ could be random variables, i.e., each would be a =<Setting>=. 
 
@@ -39,8 +41,8 @@ To get the same flexibility as the first idea, we could have an "HeightOffset" s
 #+end_example
 
 Some advantages of this idea over the first?
-* Idea #2 supports arbitrary height units, while idea #1 forces fractional units for the multiplier. Units based on the "64" scale are arguably more intuitive.
-* Idea #1 introduces a collison between the existing height settings and HeightOffset.
+  * Idea #2 supports arbitrary height units, while idea #1 forces fractional units for the multiplier. Units based on the "64" scale are arguably more intuitive.
+  * Idea #1 introduces a collison between the existing height settings and HeightOffset.
 
 For example, if we had this using the current schema:
 #+begin_example
