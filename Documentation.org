@@ -35,12 +35,34 @@ These files should be copied to =CustomOreGen/modules/custom= and the import dir
 
 All distributions have gained absolute =minHeight= and =maxHeight= attributes, just as =<Substitute>= has had for a while. These attributes allow for asymmetric (truncated) height distributions.
 
-* Fractional Height
+* Height Scaling
 
-If the "Height" setting for a cloud, vein or standard distribution has an =avg= between 0 and 1, we assume that it expresses a fraction of the dimension ground height. This avoids the need to always multiply the fraction by =dimension.groundLevel= in config expressions.
+While chunks have a constant surface area of 16x16, the height of a chunk can vary dramatically. It is often desirable to have ore distributions spread throughout a chunk, depending on the height. One might also want to scale the frequency by height, so that the ore density remains roughly constant.
 
-* Surface-relative Height
+** The =scaleTo= attribute
+The =scaleTo= attribute addresses this issue by enabling the scaling of a setting according to a specific notion of the local height. The math is simply =value*scale/base= where =base= is currently fixed to 64. The value of =scaleTo= is a string naming the scale, and there are currently four height scales:
+ * Base: the default, essentially the identity transformation
+ * Sealevel: the global sealevel for the world (this is the same as Base for the Overworld)
+ * Biome: the average of the biome min/max height
+ * Surface: the current surface height (depends on ATG, currently broken)
 
+The following settings support =scaleTo=: DistributionFrequency, Frequency, Height, OreDensity, CloudHeight, CloudThickness, MotherlodeFrequency, MotherlodeHeight, and BranchHeightLimit.
+
+This example will multiply the height value of 50 by the average height of the current biome, divided by 64, which might allow an ore to generate up into the hills.
+#+begin_example
+<Setting name='CloudHeight' avg='50' scaleTo='biome'/>
+#+end_example
+
+** The "HeightOffset" setting
+Sometimes it is desirable to have an unscaled offset added to the scaled height. This would allow, for example, an ore to always generate 3 blocks under the surface. The "HeightOffset" setting addresses this need.
+
+Example of generating 3-5 blocks under the surface:
+#+begin_example
+<Setting name='CloudHeight' avg='64' scaleTo='surface'/>
+<Setting name='HeightOffset' avg='3' range='1'/>
+#+end_example
+
+** Substitute surface relative height
 The =<Substitute>= distribution has gained surface-relative height support through its =minSurfRelHeight= and =maxSurfRelHeight= attributes:
 #+BEGIN_EXAMPLE
 <Substitute name='Dummy' minSurfRelHeight='-2' maxSurfRelHeight='0'/>
