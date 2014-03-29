@@ -41,10 +41,12 @@ While chunks have a constant surface area of 16x16, the height of a chunk can va
 
 ** The =scaleTo= attribute
 The =scaleTo= attribute addresses this issue by enabling the scaling of a setting according to a specific notion of the local height. The math is simply =value*scale/base= where =base= is currently fixed to 64. The value of =scaleTo= is a string naming the scale, and there are currently four height scales:
- * Base: the default, essentially the identity transformation
- * Sealevel: the global sealevel for the world (this is the same as Base for the Overworld)
- * Biome: the average of the biome min/max height
- * Surface: the current surface height (depends on ATG, currently broken)
+ * Base: the default scale of 64, essentially the identity transformation
+ * World: the average ground level if the world has a sky (64 for the overworld), otherwise the max height of the world (128 for the nether)
+ * SeaLevel: the global sealevel for the world (64 for overworld and nether)
+ * CloudLevel: the global level above which clouds occur (128 for overworld)
+ * Biome: the average of the biome min/max height; this falls back to the World scale when the world has no sky (because biome heights are meaningless, at least for the nether), or the current location has no biome.
+ * Position: If ATG is installed, the surface height at the current x/z position (currently broken); otherwise, falls back to Biome scale.
 
 The following settings support =scaleTo=: DistributionFrequency, Frequency, Height, OreDensity, CloudHeight, CloudThickness, MotherlodeFrequency, MotherlodeHeight, and BranchHeightLimit.
 
@@ -58,7 +60,7 @@ Sometimes it is desirable to have an unscaled offset added to the scaled height.
 
 Example of generating 3-5 blocks under the surface:
 #+begin_example
-<Setting name='CloudHeight' avg='64' scaleTo='surface'/>
+<Setting name='CloudHeight' avg='64' scaleTo='position'/>
 <Setting name='HeightOffset' avg='3' range='1'/>
 #+end_example
 
