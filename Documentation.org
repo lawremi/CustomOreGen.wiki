@@ -46,7 +46,7 @@ The =scaleTo= attribute addresses this issue by enabling the scaling of a settin
  * SeaLevel: the global sealevel for the world (64 for overworld and nether)
  * CloudLevel: the global level above which clouds occur (128 for overworld)
  * Biome: the average of the biome min/max height; this falls back to the World scale when the world has no sky (because biome heights are meaningless, at least for the nether), or the current location has no biome.
- * Position: If ATG is installed, the surface height at the current x/z position (currently broken); otherwise, falls back to Biome scale.
+ * Position: If ATG is installed, the surface height at the current x/z position; otherwise, falls back to Biome scale.
 
 The following settings support =scaleTo=: DistributionFrequency, Frequency, Height, OreDensity, CloudHeight, CloudThickness, MotherlodeFrequency, MotherlodeHeight, and BranchHeightLimit.
 
