@@ -1,0 +1,20 @@
+COG supports localization of strings visible in the configuration GUI. At some point, we may also support translation of strings in the console debugging interface, but that is deferred for now.
+
+*** Mapping XML attributes to localization keys
+
+| XML attribute           | Key format                    | Example                              |
+|-------------------------+-------------------------------+--------------------------------------|
+| =Option(*)/DisplayName= | =[name].DisplayName=          | =groupStdOres.DisplayName=           |
+| =Option(*)/Description= | =[name].Description=          | =coalDist.Description=               |
+| =Choice/DisplayValue=   | =[name].[value].DisplayValue= | =coalDist.layeredVeins.DisplayValue= |
+| =Choice/Description=    | =[name].[value].Description=  | =coalDist.layeredVeins.Description=  |
+
+In the above, Option(*) can represent any type of option, such as OptionDisplayGroup (tab), OptionChoice (toggle button), or OptionNumeric (slider).
+
+*** Example lang entries
+
+#+begin_example
+groupStdOres.displayName=Vanilla Ores
+coalDist.description=How coal is generated
+coalDist.layeredVeins.displayValue=Coal veins
+#+end_example
