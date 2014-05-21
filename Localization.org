@@ -1,4 +1,4 @@
-COG supports localization of strings visible in the configuration GUI. At some point, we may also support translation of strings in the console debugging interface, but that is deferred for now.
+COG supports localization of strings visible in the configuration GUI. At some point, we may also support translation of strings in the console debugging interface, but that is deferred for now. If a localized entry is not found for a key, the value in the XML is taken directly.
 
 *** Mapping XML attributes to localization keys
 
