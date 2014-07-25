@@ -33,7 +33,11 @@ These files should be copied to =CustomOreGen/modules/custom= and the import dir
 
 * Replacement based on the ore dictionary
 
-Use =<ReplacesOre block="[name]"/>= to replace blocks by their ore dictionary name. See a [[http://www.minecraftforge.net/wiki/Common_Oredict_names][list]] of the commonly used ore dictionary names. The ore dictionary is a general block aliasing/abstraction mechanism that extends far beyond ores.
+Use
+#+BEGIN_EXAMPLE
+<ReplacesOre block="name"/>
+#+END_EXAMPLE
+to replace blocks by their ore dictionary name. See a [[http://www.minecraftforge.net/wiki/Common_Oredict_names][list]] of the commonly used ore dictionary names. The ore dictionary is a general block aliasing/abstraction mechanism that extends far beyond ores.
 
 * Height Clamping
 
