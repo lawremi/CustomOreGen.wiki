@@ -31,6 +31,10 @@ The player should copy it to =CustomOreGen/CustomOreGen_Config.xml= and merge up
 *** If the player has modified a standard config...
 These files should be copied to =CustomOreGen/modules/custom= and the import directives in =CustomOreGen/CustomOreGen_Config.xml= should be modified accordingly, i.e., drop the import of the default module configs.
 
+* Replacement based on the ore dictionary
+
+Use =<ReplacesOre block="[name]"/>= to replace blocks by their ore dictionary name. See a [[http://www.minecraftforge.net/wiki/Common_Oredict_names][list]] of the commonly used ore dictionary names. The ore dictionary is a general block aliasing/abstraction mechanism that extends far beyond ores.
+
 * Height Clamping
 
 All distributions have gained absolute =minHeight= and =maxHeight= attributes, just as =<Substitute>= has had for a while. These attributes allow for asymmetric (truncated) height distributions.
