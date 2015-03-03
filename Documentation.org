@@ -152,3 +152,17 @@ Here, we select any tropical biome:
 #+BEGIN_EXAMPLE
 <Biome name='.*' minTemperature='1.2' minRainfail='0.9'/>
 #+END_EXAMPLE
+
+** Segment Angle vs. Segment Pitch
+
+With 1.2.18 and additional child tag for vein objects is =SegmentPitch=, which controls the rise and fall of the vein in height as it builds new segments, which is separate from =SegmentAngle=, which controls the compass direction the vein travels in.
+
+The added distinction was made because a 45 degree turn upward could cause a vein to terminate due to the =BranchHeight= attribute very quickly, but a 45 degree turn left or right didn't make a whole lot of difference over a large scale (that's equivalent from traveling North to traveling North-West).
+
+** Inverse Distribution vs. Normal Distribution
+
+Two new randomizer types: the =inverse= and =inverseAbs=.  Inverse (or Wald) Distributions are biased against average values, tending towards more extremes.  See: https://en.wikipedia.org/wiki/Inverse_Gaussian_distribution
+
+A standard wald distribution is represented in COG as the =inverseAbs= setting, which is not likely to be of much use (as it will produce values biased positively or biased negatively, but not cycle between) but as it is impossible to simulate using the other methods, it is available.  Using this value on the =SegmentAngle= attribute for a vein distribution will lead to cyclic veins that travel in corkscrews with the amount of curvature being random.
+
+The =inverse= option takes the absolute value nature of the classic wald distribution and mirrors it across the y axis, producing a curve that is balanced between positive and negative results, with "no change" (a zero) being the least common result.  sing this value on the =SegmentAngle= attribute for a vein distribution results in veins that travel generally strait with only slight bends for long distances before suddenly veering off in a new direction very sharply.  This is due to the gently biased nature of the wald distribution: the actual "median" value is very close to zero (a multiplier of 0.4 to 0.6) with a quick drop to both sides, but with a long tail out to infinity: most changes will be small, but non-zero, with wild extremes happening occasionally.
