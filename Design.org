@@ -1,14 +1,5 @@
 This page contains notes and ideas related to the design of Custom Ore Generation.
 
-* Surface height
-Users want a way to generate based on the surface height. The primary complication is that we need to generate structures in the void, prior to chunk generation (otherwise, we need to back-fill chunks, eww). Thus, we need to guess the height. For vanilla generation, we can obtain the biome and then average its min/max height. ATG gives us access to the actual height value. 
-
-Two use cases for considering surface height:
- - Scaling the height of generation
- - Restricting/weighting generation
-
-The height scaling has been implemented. The restriction could be implemented as an extension of =Biome= element, perhaps through =minHeight= and =maxHeight= attributes.
-
 * Mystcraft integration
 ** Simple 
 There are two simple and important integration points:
@@ -47,9 +38,6 @@ We should integrate with Mystcraft ore block instability mechanic, so that incre
 The DenseOres symbol should disable COG generation for the dimension. 
 
 We should verify that the terrain symbols are manifested in existing attributes like =world.type= and =world.isSurface=. 
-
-* Adjacency-based Replacement
-Extend =<Replaces>= to add the attributes =above=, =below=, =north=, =south=, =west= and =east=. They will be block descriptors that restrict on the type of block one space over in the given direction. This would allow things like placing a block on a surface (e.g., rock below, air above), or ensuring that an ore deposit is hidden in stone.
 
 * Block sets
 Like the biome sets, except define a set of block descriptors. The =<BlockSet>= elements could be referenced from distributions using =<ReplaceSet>= and =<OreBlockSet>=. 
