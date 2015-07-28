@@ -1,4 +1,4 @@
-This page contains notes and ideas related to the design of Custom Ore Generation.
+This page contains notes and ideas related to the design of Custom Ore Generation. These are *FUTURE* features and are *NOT* yet implemented.
 
 * Mystcraft integration
 ** Simple 
