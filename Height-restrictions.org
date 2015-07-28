@@ -1,12 +1,12 @@
-* Height Clamping
+** Height Clamping
 
 All distributions have gained absolute =minHeight= and =maxHeight= attributes, just as =<Substitute>= has had for a while. These attributes allow for asymmetric (truncated) height distributions.
 
-* Height Scaling
+** Height Scaling
 
 While chunks have a constant surface area of 16x16, the height of a chunk can vary dramatically. It is often desirable to have ore distributions spread throughout a chunk, depending on the height. One might also want to scale the frequency by height, so that the ore density remains roughly constant.
 
-** The =scaleTo= attribute
+*** The =scaleTo= attribute
 The =scaleTo= attribute addresses this issue by enabling the scaling of a setting according to a specific notion of the local height. The math is simply =value*scale/base= where =base= is currently fixed to 64. The value of =scaleTo= is a string naming the scale, and there are currently four height scales:
  * Base: the default scale of 64, essentially the identity transformation
  * World: the average ground level if the world has a sky (64 for the overworld), otherwise the max height of the world (128 for the nether)
@@ -22,7 +22,7 @@ This example will multiply the height value of 50 by the average height of the c
 <Setting name='CloudHeight' avg='50' scaleTo='biome'/>
 #+end_example
 
-** The "HeightOffset" setting
+*** The "HeightOffset" setting
 Sometimes it is desirable to have an unscaled offset added to the scaled height. This would allow, for example, an ore to always generate 3 blocks under the surface. The "HeightOffset" setting addresses this need.
 
 Example of generating 3-5 blocks under the surface:
@@ -31,7 +31,7 @@ Example of generating 3-5 blocks under the surface:
 <Setting name='HeightOffset' avg='3' range='1'/>
 #+end_example
 
-** Substitute surface relative height
+*** Substitute surface relative height
 The =<Substitute>= distribution has gained surface-relative height support through its =minSurfRelHeight= and =maxSurfRelHeight= attributes:
 #+BEGIN_EXAMPLE
 <Substitute name='Dummy' minSurfRelHeight='-2' maxSurfRelHeight='0'/>
