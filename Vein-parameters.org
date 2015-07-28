@@ -1,0 +1,5 @@
+** Segment Angle vs. Segment Pitch
+
+With 1.2.18, we added an additional child tag for vein objects called =SegmentPitch=, which controls the rise and fall of the vein in height as it builds new segments. This is distinct from =SegmentAngle=, which controls the compass direction the vein travels in.
+
+The added distinction was made because a 45 degree turn upward could cause a vein to terminate due to the hitting the =BranchHeight= restriction very quickly, but a 45 degree turn left or right did not have as significant an effect. Obviously, this relates to how Minecraft is finite in the vertical direction.
