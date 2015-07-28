@@ -1,0 +1,6 @@
+It is now possible to add an =NBT= child element to =OreBlock= to specify the NBT for tile entities.
+
+#+BEGIN_EXAMPLE
+<OreBlock block="gregtech:gt.blockores" 
+          nbt="{n:1, m:820, id:'GT_TileEntity_Ores'}"/>
+#+END_EXAMPLE
