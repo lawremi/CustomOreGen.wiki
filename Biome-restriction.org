@@ -18,10 +18,10 @@ Assume we want to select only continental, non-mountainous biomes. We could list
 <BiomeSet name="continental">
   <BiomeType name="forest"/>
   <BiomeType name="plains"/>
-  <BiomeType name="desert"/>
+  <BiomeType name="sandy"/>
   <BiomeType name="swamp"/>
   <BiomeType name="jungle"/>
-  <BiomeType name="frozen"/>
+  <BiomeType name="snowy"/>
   <BiomeType name="beach"/>
   <Biome name="river"/>
 </BiomeSet>
