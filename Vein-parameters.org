@@ -17,12 +17,12 @@ Maximum horizontal distance that a motherlode may be from its parent distributio
 
 Default: 2.0 to 3.0 meters
 
-Radius of a motherlode, in meters. This is a horizontal radius, meaning you can make motherlodes pancake shaped by setting =motherlode size= at a high value while keeping the =motherlode height= low.
+Radius of a motherlode, in meters. Large numbers can create significantly huge spheres of ore while small numbers will just create a small handful of ores. You can potentially estimate the amount of ore in a motherlode with this formula: 'pi * size^3 * density'.
 
 *** Motherlode Height
 
 Default: 16.0 to 48.0 meters
-The height of a motherlode, in meters. This squashes or stretches the sphere generated from the =motherlode radius= setting.
+The height of a motherlode, in meters. This controls the Y level of the motherlode.
 
 ** Branch Settings
 
