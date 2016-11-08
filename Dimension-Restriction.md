@@ -1,4 +1,4 @@
-You can restrict generation to a specific dimension by specifying its dimension generator class. You do this using the =IfCondition= tag.
+You can restrict generation to a specific dimension by specifying its dimension generator class. You do this using the `IfCondition` tag.
 
     <IfCondition condition=':=dimension.generator.class="ChunkProviderGenerate"'>
         <!-- insert the vein you wish to generate here -->
@@ -6,6 +6,7 @@ You can restrict generation to a specific dimension by specifying its dimension 
 
 The various chuck provider types are as follows:
 * **ChunkProviderGenerate** - Overworld chunk generation
+* **ChunkProviderGenerateBOP** - Biomes O' Plenty's overworld chunk generation
 * **ChunkProviderHell** - Nether chunk generation
 * **ChunkProviderEnd** - End chunk generation
 * **ChunkProviderFlat** - Currently ignored
