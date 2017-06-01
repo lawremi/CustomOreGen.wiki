@@ -15,7 +15,7 @@ The various chuck provider types are as follows:
 * **ChunkProviderMyst** - Mystcraft's chunk generator
 * **GenericChunkProvider** - RFTool's chunk generator
 * **ChunkProviderEndOfTime** - For ExtraUtilities' chunk generator for the End of Time dimension
-* **ChunkProviderDark** - For ExtraUtilities' chunk generator for the Deep Dark dimension (Extra Utilities prior to 1.8.9 might be ChunkProviderUnderdark)
+* **ChunkProviderDeepDark** - For ExtraUtilities' chunk generator for the Deep Dark dimension (Extra Utilities prior to 1.8.9 might be ChunkProviderUnderdark)
 * **ChunkProviderAether** - For Aether II's chunk generator
 * **ChunkProviderDungeons** - For Aether II's dungeons
 * **ChunkProviderTwilightForest** - Twilight Forest's chunk generator for the Twilight Forest dimension
