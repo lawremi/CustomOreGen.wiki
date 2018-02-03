@@ -2,7 +2,7 @@ This wiki is meant to document the revival of the CustomOreGen mod, originally b
 
 # Documentation
 The original documentation was [here](http://customoregen.shoutwiki.com/wiki/Main_Page). 
-However a backup has been restored [here](http://http://custom-ore-generation.wikia.com/wiki/).
+However a backup has been restored [here](http://custom-ore-generation.wikia.com/wiki/).
 Features added since the revival are documented outlined below:
 
   * [[Installing custom configurations]]
