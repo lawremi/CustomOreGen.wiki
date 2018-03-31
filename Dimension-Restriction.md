@@ -27,5 +27,6 @@ The various chuck provider types are as follows:
 * **ChunkProviderMars** - GalactiCraft
 * **ChunkProviderAsteroids** - GalactiCraft
 * **ChunkProviderMining** - Aroma1997's mining dimension
+* **LostCityChunkGenerator ** - The Lost Cities
 
 Source: http://www.minecraftforum.net/forums/mapping-and-modding/minecraft-mods/1291128-custom-ore-generation-first-revival?page=100#c1990
