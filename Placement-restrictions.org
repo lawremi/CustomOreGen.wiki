@@ -4,7 +4,7 @@ Use
 #+BEGIN_EXAMPLE
 <ReplacesOre block="name"/>
 #+END_EXAMPLE
-to replace blocks by their ore dictionary name. See a [[http://www.minecraftforge.net/wiki/Common_Oredict_names][list]] of the commonly used ore dictionary names. The ore dictionary is a general block aliasing/abstraction mechanism that extends far beyond ores.
+to replace blocks by their ore dictionary name. See a [[https://mcforge.readthedocs.io/en/latest/utilities/oredictionary/#common-oredictionary-names][list]] of the commonly used ore dictionary names. The ore dictionary is a general block aliasing/abstraction mechanism that extends far beyond ores.
 
 ** Replacement based on regular expressions
 
