@@ -9,6 +9,12 @@ We place a coal cloud in any Jungle biome:
 </Cloud>
 #+END_EXAMPLE
 
+The Forge BiomeDictionary Types are:
+
+FOREST, PLAINS, MOUNTAIN, HILLS, SWAMP, WATER, DESERT, FROZEN, JUNGLE, WASTELAND, BEACH, NETHER, END, MUSHROOM, MAGICAL.
+
+[[https://www.minecraftforum.net/forums/mapping-and-modding-java-edition/mapping-and-modding-tutorials/1571414-how-to-use-the-forge-biomedictionary][Reference: the Forge BiomeDictionary]]
+
 ** Biome Sets
 
 The =<BiomeSet>= element enables sharing of biome selections across distributions. The =name= attribute indicates the name, and the =inherits= attribute refers to the parent biome set by name, and has analogous semantics to =inherits= on distribution elements. It is through the =inherits= attribute that a distribution refers to an externally defined biome set. The =weight= attribute has a multiplicative effect on the weights of the contained biome descriptors. Valid children of =<BiomeSet>= include: =<Biome>=, =<BiomeType>= and other =<BiomeSet>= elements.
